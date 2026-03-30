@@ -50,7 +50,7 @@ def Task1TO9():
         page.wait_for_timeout(2000)
 
         # Task 9 – Dynamic XPath Challenge
-        page.locator("xpath=//p[contains(@class,'oxd-userdropdown-name')]").click()
+        page.locator("xpath=//p[contains(@class,'oxd-user dropdown-name')]").click()
 
         page.wait_for_timeout(2000)
 

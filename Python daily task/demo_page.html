@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bootstrap Dropdown Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 50px; background: #f8f9fa; }
+    h2   { color: #1E4D8C; }
+    .dropdown          { position: relative; display: inline-block; }
+    .btn               { padding: 9px 18px; background: #0d6efd; color: #fff;
+                         border: none; border-radius: 5px; cursor: pointer; font-size: 15px; }
+    .dropdown-menu     { display: none; position: absolute; top: 110%; left: 0;
+                         z-index: 1000; background: #fff; border: 1px solid #ddd;
+                         border-radius: 5px; min-width: 200px; }
+    .dropdown-menu.show{ display: block; }
+    .dropdown-item     { display: block; padding: 9px 18px; color: #212529;
+                         text-decoration: none; font-size: 14px; cursor: pointer; }
+    .dropdown-item:hover{ background: #e9ecef; }
+    #result            { margin-top: 20px; font-size: 15px; color: #198754; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Bootstrap Dropdown Demo</h2>
+  <div class="dropdown">
+    <button class="btn dropdown-toggle" id="dropdownMenuButton" onclick="toggleDropdown()">
+      Select an option
+    </button>
+    <ul class="dropdown-menu" id="dropdownMenu">
+      <li><a class="dropdown-item" href="#" onclick="selectItem(this)">Action</a></li>
+      <li><a class="dropdown-item" href="#" onclick="selectItem(this)">Another action</a></li>
+      <li><a class="dropdown-item" href="#" onclick="selectItem(this)">Something else here</a></li>
+      <li><a class="dropdown-item" href="#" onclick="selectItem(this)">Separated link</a></li>
+    </ul>
+  </div>
+  <div id="result"></div>
+  <script>
+    function toggleDropdown() {
+      document.getElementById('dropdownMenu').classList.toggle('show');
+    }
+    function selectItem(el) {
+      document.getElementById('result').textContent = 'Selected: ' + el.textContent.trim();
+      document.getElementById('dropdownMenu').classList.remove('show');
+    }
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.dropdown'))
+        document.getElementById('dropdownMenu').classList.remove('show');
+    });
+  </script>
+</body>
+</html>
